@@ -70,7 +70,6 @@ The model demonstrated excellent learning capability:
 ### Model Performance Visualization
 
 #### 1. Training and Validation Loss Plot
-![Model Loss Over Epochs](loss_plot.png)
 
 The first plot illustrates the model's learning progression over 50 training epochs. The plot shows:
 - **Blue line (Training Loss)**: Steady decrease from ~2.96 to ~0.45, indicating the model successfully learned from the training data
@@ -79,7 +78,6 @@ The first plot illustrates the model's learning progression over 50 training epo
 - **Performance**: The gap between training and validation loss remains reasonable, indicating good generalization
 
 #### 2. Actual vs Predicted Stock Prices
-![Stock Price Prediction Results](prediction_plot.png)
 
 The second plot demonstrates the model's predictive performance on the test dataset:
 - **Blue line (Actual Prices)**: Real NIFTY 50 closing prices from the test period
@@ -135,3 +133,4 @@ The model demonstrates the effectiveness of artificial neural networks in financ
 ## Usage
 
 Run the `StockPricePrediction.ipynb` notebook to reproduce the results. The notebook includes complete data preprocessing, model training, and visualization code.
+
