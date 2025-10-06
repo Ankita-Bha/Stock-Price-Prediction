@@ -1,0 +1,21 @@
+# Ignore Python cache and system files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore environment files
+.env
+
+# Ignore all files by default
+*
+
+# Allow only .ipynb and .csv files
+!*.ipynb
+!*.csv
+
+# Allow .gitignore itself (so it stays tracked)
+!.gitignore
