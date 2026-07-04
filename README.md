@@ -1,136 +1,104 @@
-# NIFTY 50 Stock Price Prediction using Artificial Neural Networks
+<div align="center">
 
-## Project Overview
+# 📈 NIFTY 50 Stock Price Prediction
 
-This project implements a stock price prediction system for NIFTY 50 using a Multi-Layer Perceptron (MLP) artificial neural network. The model analyzes historical stock market data from July 2023 to July 2025 to predict future closing prices of the NIFTY 50 index.
+**Predicting NIFTY 50 closing prices from two years of historical index data using a Multi-Layer Perceptron neural network.**
 
-## Dataset
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-The project utilizes NIFTY 50 historical data spanning from July 22, 2023, to July 22, 2025, containing the following features:
-- **Open Price**: Opening price of the trading day
-- **High Price**: Highest price during the trading day
-- **Low Price**: Lowest price during the trading day
-- **Close Price**: Closing price of the trading day (target variable)
-- **Volume**: Number of shares traded
-- **Turnover**: Total value of shares traded (in ₹ Crores)
+</div>
 
-The dataset consists of 496 data points after cleaning and preprocessing, with 1 null value removed from Volume and Turnover columns.
+---
 
-## Artificial Neural Network Architecture
+## 📖 Overview
 
-### Why MLP is Suitable for Stock Price Prediction
+This project builds an end-to-end pipeline for predicting the next-day closing price of the **NIFTY 50 index** using a Multi-Layer Perceptron (MLP) built with TensorFlow/Keras. Two years of official NIFTY 50 daily data (July 2023 – July 2025) are merged, cleaned, and turned into 60-day sliding-window sequences of six market features (Open, High, Low, Close, Volume, Turnover). The model learns non-linear relationships between these features and produces next-day close predictions that are visualized against actual prices.
 
-The Multi-Layer Perceptron (MLP) neural network is particularly well-suited for stock price prediction due to several key advantages:
+## ✨ Features
 
-1. **Non-linear Pattern Recognition**: Stock markets exhibit complex, non-linear relationships between various market indicators. MLPs excel at capturing these intricate patterns through their multiple hidden layers with non-linear activation functions.
+- Merges two yearly NIFTY 50 CSV exports into a single continuous dataset, handling overlapping dates and inconsistent column names
+- Data cleaning: whitespace stripping, datetime parsing, duplicate removal, and null-value handling (496 clean trading days)
+- MinMax scaling of all six features and 60-day sliding-window sequence construction (436 sequences)
+- Time-ordered train/test split (348 train / 88 test) that preserves temporal integrity — no lookahead leakage from shuffling
+- MLP regressor: Flatten → Dense(256) → Dense(128) → Dense(64) → Dense(1), each hidden layer with BatchNormalization and 30% Dropout (~135K parameters)
+- Adam optimizer with MSE loss, 50 epochs, 10% validation split
+- Inverse-scaling of predictions back to rupee price levels
+- Visualization of training/validation loss curves and actual-vs-predicted closing prices
 
-2. **Feature Integration**: MLPs can effectively combine multiple input features (Open, High, Low, Volume, Turnover) to make predictions, allowing the model to consider various market factors simultaneously.
+## 🛠️ Tech Stack
 
-3. **Temporal Dependencies**: By using a sequence length of 60 days, the model captures short to medium-term temporal patterns in stock price movements, which are crucial for accurate predictions.
+| Category | Technology |
+|----------|------------|
+| Language | Python 3 |
+| ML Framework | TensorFlow / Keras |
+| Data Processing | Pandas, NumPy |
+| Preprocessing | scikit-learn (MinMaxScaler) |
+| Visualization | Matplotlib |
+| Environment | Jupyter Notebook |
 
-4. **Robustness to Noise**: Financial data contains significant noise and volatility. The MLP's ability to learn complex mappings helps it filter out irrelevant noise while focusing on meaningful patterns.
+## 📂 Project Structure
 
-5. **Scalability**: MLPs can easily accommodate additional features or longer sequence lengths as more data becomes available.
-
-### Model Architecture
-
-The implemented MLP consists of the following layers:
-
+```text
+Stock-Price-Prediction/
+├── StockPricePrediction.ipynb                 # Full pipeline: merge → clean → train → predict → plot
+├── NIFTY 50-22-07-2023-to-22-07-2024.csv      # Raw NIFTY 50 data, year 1
+├── NIFTY 50-22-07-2024-to-22-07-2025.csv      # Raw NIFTY 50 data, year 2
+├── NIFTY_50_Merged_2023_to_2025.csv           # Merged dataset (generated by the notebook)
+├── NIFTY_50_Cleaned_Data.csv                  # Cleaned dataset used for modeling (generated)
+└── README.md
 ```
-Input Layer: Flatten layer (360 neurons) - converts 60-day sequences into flat vectors
-Hidden Layer 1: Dense layer (256 neurons) + BatchNormalization + Dropout (0.3)
-Hidden Layer 2: Dense layer (128 neurons) + BatchNormalization + Dropout (0.3)  
-Hidden Layer 3: Dense layer (64 neurons) + BatchNormalization + Dropout (0.3)
-Output Layer: Dense layer (1 neuron) - predicts closing price
-```
 
-**Key Features:**
-- **Activation Function**: ReLU for hidden layers (addresses vanishing gradient problem)
-- **Regularization**: Dropout (30%) and BatchNormalization prevent overfitting
-- **Optimizer**: Adam optimizer for adaptive learning rate
-- **Loss Function**: Mean Squared Error for regression task
-- **Sequence Length**: 60 days of historical data to predict next day's close price
+## 🚀 Getting Started
 
-## Model Performance and Results
+### Prerequisites
 
-### Training Configuration
-- **Training Data**: 348 samples (80% of available data)
-- **Test Data**: 88 samples (20% of available data)
-- **Epochs**: 50 training epochs
-- **Batch Size**: 32
-- **Validation Split**: 10% of training data used for validation
-
-### Training Progress
-The model demonstrated excellent learning capability:
-- Initial training loss: 2.96
-- Final training loss: ~0.45 (after 50 epochs)
-- Validation loss showed consistent improvement, reaching as low as 0.0028
-- No signs of overfitting observed due to proper regularization
-
-### Model Performance Visualization
-
-#### 1. Training and Validation Loss Plot
-
-The first plot illustrates the model's learning progression over 50 training epochs. The plot shows:
-- **Blue line (Training Loss)**: Steady decrease from ~2.96 to ~0.45, indicating the model successfully learned from the training data
-- **Orange line (Validation Loss)**: Fluctuating but generally decreasing trend, with final values around 0.05-0.08
-- **Convergence**: Both curves show stable convergence without overfitting
-- **Performance**: The gap between training and validation loss remains reasonable, indicating good generalization
-
-#### 2. Actual vs Predicted Stock Prices
-
-The second plot demonstrates the model's predictive performance on the test dataset:
-- **Blue line (Actual Prices)**: Real NIFTY 50 closing prices from the test period
-- **Red dashed line (Predicted Prices)**: Model predictions for the same period
-- **Accuracy**: The predicted values closely follow the actual price trends, capturing both upward and downward movements
-- **Pattern Recognition**: The model successfully identifies key market patterns and price fluctuations
-- **Time Period**: Predictions span the final 88 days of the dataset (test period)
-
-## Technical Implementation
-
-### Data Preprocessing
-1. **Data Cleaning**: Removed null values and standardized column names
-2. **Normalization**: Applied MinMaxScaler to scale all features between 0 and 1
-3. **Sequence Creation**: Generated 60-day sequences for time series prediction
-4. **Train-Test Split**: Time-based split to maintain temporal integrity
-
-### Model Training
-- Used TensorFlow/Keras framework for implementation
-- Implemented early stopping through validation monitoring
-- Applied proper regularization techniques to prevent overfitting
-- Optimized hyperparameters through validation performance
-
-## Results Summary
-
-The MLP-based stock price prediction model successfully:
-
-1. **Learned Complex Patterns**: Captured non-linear relationships in stock market data
-2. **Achieved Good Accuracy**: Predicted closing prices with high correlation to actual values
-3. **Generalized Well**: Maintained performance on unseen test data
-4. **Handled Volatility**: Managed the inherent noise and volatility in financial markets
-5. **Scalable Architecture**: Designed to accommodate additional features and longer sequences
-
-The model demonstrates the effectiveness of artificial neural networks in financial time series prediction, providing a solid foundation for more advanced applications such as portfolio optimization, risk management, and automated trading strategies.
-
-## Files Structure
-
-- `StockPricePrediction.ipynb`: Main implementation notebook
-- `NIFTY_50_Cleaned_Data.csv`: Preprocessed dataset
-- `NIFTY_50_Merged_2023_to_2025.csv`: Combined raw datasets
-- `NIFTY 50-22-07-2023-to-22-07-2024.csv`: Historical data 2023-2024
-- `NIFTY 50-22-07-2024-to-22-07-2025.csv`: Historical data 2024-2025
-
-## Requirements
-
-- Python 3.x
+- Python 3.9+
 - TensorFlow 2.x
-- Keras
-- Pandas
-- NumPy
-- Matplotlib
-- Scikit-learn
+- Jupyter Notebook
+- pandas, numpy, scikit-learn, matplotlib
 
-## Usage
+### Installation
 
-Run the `StockPricePrediction.ipynb` notebook to reproduce the results. The notebook includes complete data preprocessing, model training, and visualization code.
+```bash
+git clone https://github.com/Ankita-Bha/Stock-Price-Prediction.git
+cd Stock-Price-Prediction
+pip install tensorflow pandas numpy scikit-learn matplotlib jupyter
+```
 
+### Usage
+
+```bash
+jupyter notebook StockPricePrediction.ipynb
+```
+
+Run all cells top to bottom. The notebook first regenerates `NIFTY_50_Merged_2023_to_2025.csv` and `NIFTY_50_Cleaned_Data.csv` from the raw CSVs, then trains the model and renders the result plots inline.
+
+## 📊 Results
+
+- Training converges over 50 epochs, with validation loss (scaled MSE) dropping to roughly **0.005–0.006** by the final epochs
+- The **loss curves plot** shows both training and validation loss decreasing steadily without runaway divergence, aided by dropout and batch normalization
+- The **actual-vs-predicted plot** on the 88-day held-out test period shows predictions tracking the overall direction and level of the index
+- Note: this is an educational time-series experiment — no formal error metrics (RMSE/MAPE) or trading backtests are computed, and results should not be treated as financial advice
+
+## 🔮 Future Improvements
+
+- Report standard regression metrics (RMSE, MAE, MAPE) and a naive-baseline comparison on the test set
+- Try sequence-native architectures (LSTM/GRU, temporal CNN, or Transformer) against the MLP baseline
+- Add engineered features: returns, moving averages, RSI, volatility
+- Walk-forward validation instead of a single train/test split
+- Multi-step forecasting and prediction intervals for uncertainty estimates
+
+## 👤 Author
+
+**Ankita Bhamidimarri** — [@Ankita-Bha](https://github.com/Ankita-Bha)
+
+---
+
+<div align="center">
+<sub>⭐ If you found this project useful, consider giving it a star!</sub>
+</div>
